@@ -3,8 +3,11 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
-data/
+# keep demo seed optional; ignore runtime caches by default
+data/*
+!data/.gitkeep
 outputs/
+outputs/*
 *.egg-info/
 dist/
 build/
