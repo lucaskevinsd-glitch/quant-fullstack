@@ -222,6 +222,19 @@ class Handler(BaseHTTPRequestHandler):
 
 def main(host: str = HOST, port: int = PORT) -> None:
     STATIC_DIR.mkdir(parents=True, exist_ok=True)
+    # Best-effort demo cache so cold starts still serve analyze/backtest offline-ish
+    try:
+        from quant_fullstack.config import DATA_DIR
+
+        if not any(DATA_DIR.glob("*.parquet")):
+            import runpy
+            from pathlib import Path
+
+            seed = Path(__file__).resolve().parents[2] / "scripts" / "seed_demo_data.py"
+            if seed.exists():
+                runpy.run_path(str(seed))
+    except Exception as exc:
+        print(f"[api] seed skipped: {exc}")
     server = ThreadingHTTPServer((host, port), Handler)
     print(f"quant-fullstack web: http://{host}:{port}/")
     server.serve_forever()
