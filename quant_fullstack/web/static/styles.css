@@ -1,0 +1,106 @@
+:root {
+  --bg: #0b1220;
+  --panel: #121a2b;
+  --line: #243049;
+  --text: #e8eefc;
+  --muted: #93a0b8;
+  --accent: #5b8cff;
+  --good: #3ecf8e;
+  --bad: #ff6b7a;
+  --warn: #ffc857;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 10% -10%, #1a2a4a 0%, var(--bg) 55%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem 0.5rem;
+}
+h1 { margin: 0; font-size: 1.4rem; letter-spacing: 0.02em; }
+.sub { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.health {
+  font-size: 0.85rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+}
+.health.ok { color: var(--good); border-color: #2f6b4f; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+  margin: 0.75rem 1.5rem;
+}
+label { display: grid; gap: 0.25rem; font-size: 0.8rem; color: var(--muted); }
+input, select, button {
+  background: #0e1626;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+}
+button {
+  background: linear-gradient(180deg, #6b98ff, var(--accent));
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover { filter: brightness(1.08); }
+button.danger { background: linear-gradient(180deg, #ff8a96, var(--bad)); }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1rem;
+  padding: 0 1.5rem 1.5rem;
+}
+.panel {
+  background: color-mix(in srgb, var(--panel) 92%, black);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+.panel:last-child { grid-column: 1 / -1; }
+h2 { margin: 0 0 0.75rem; font-size: 1rem; color: #c9d6f2; }
+.mono {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #d5e0f7;
+  max-height: 420px;
+  overflow: auto;
+}
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+canvas {
+  width: 100%;
+  height: auto;
+  background: #0a101c;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+footer {
+  padding: 0 1.5rem 1.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+}
